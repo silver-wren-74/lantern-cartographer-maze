@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Cartographer — 5 fog mazes, a filling map, oil-timed runs</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <div>
+      <h1>🏮 Lantern Cartographer</h1>
+      <p id="subtitle">Chart 5 fog mazes before your lantern oil dies. The golden gate is marked — finding it is the game.</p>
+    </div>
+    <div id="level-badge">Chart 1/5 · Ember Hollow</div>
+  </header>
+  <section id="layout">
+    <div id="board-wrap">
+      <canvas id="board" width="920" height="600"></canvas>
+      <div id="overlay"></div>
+    </div>
+    <aside id="side">
+      <div class="panel" id="hud">
+        <div class="stat"><span>⏱ Time</span><b id="hud-time">0:00.0</b></div>
+        <div class="stat"><span>👣 Steps</span><b id="hud-steps">0</b></div>
+        <div class="stat"><span>★ Score</span><b id="hud-score">0</b></div>
+        <div class="stat"><span>🗺 Charted</span><b id="hud-charted">0%</b></div>
+        <div class="stat"><span>🗝 Keys</span><b id="hud-keys">0</b></div>
+        <div class="stat"><span>🔥 Flares</span><b id="hud-flares">3</b></div>
+        <label id="oil-label">Lantern oil <b id="hud-oil">95s</b></label>
+        <div id="oil-bar"><div id="oil-fill"></div></div>
+      </div>
+      <div class="panel">
+        <h2>Your chart — fills as you walk</h2>
+        <canvas id="minimap" width="300" height="220"></canvas>
+        <div id="compass-row">
+          <canvas id="compass" width="64" height="64"></canvas>
+          <p>Compass needle points to the <b class="gold">★ golden gate</b>. Its light pillar pierces the fog.</p>
+        </div>
+      </div>
+      <div class="panel" id="controls">
+        <h2>How to play</h2>
+        <p><kbd>W A S D</kbd> / <kbd>←↑↓→</kbd> walk · hold to keep moving</p>
+        <p>🖱 <b>Click a charted cell</b> to chalk-mark it (click again to erase)</p>
+        <p><kbd>F</kbd> torch flare reveals a wide circle · <kbd>R</kbd> restart chart</p>
+        <p>⚠ A dead end costs <b>4s of oil</b>. Grab 🗝 keys to open violet gates. Wrong turns are priced; the map you fill is your way back.</p>
+        <div id="buttons">
+          <button id="btn-flare">🔥 Flare (F)</button>
+          <button id="btn-restart">↻ Restart (R)</button>
+          <button id="btn-next">Next chart →</button>
+        </div>
+      </div>
+    </aside>
+  </section>
+  <footer id="message">Walk with WASD or arrow keys. Every corridor you enter is inked onto your chart forever.</footer>
+</main>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
